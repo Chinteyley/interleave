@@ -2,6 +2,8 @@
 
 **Find the timeline where your code breaks.**
 
+> **Demo Video (52s):** [Watch on YouTube](https://youtu.be/06kxg9y18ZM) · **Built for:** [Archil Holiday Hackathon](https://archil.com/holiday-hackathon) (`#ArchilHolidayHack`)
+
 Interleave is a multiverse concurrency debugger and autonomous Race-Hunter agent built on [Archil](https://archil.com) for the **Archil Holiday Hackathon**.
 
 Instead of hammering a flaky concurrency test 10,000 times and hoping two requests overlap, Interleave runs your application up to a mid-flight checkpoint, **pauses the live Archil Firecracker microVM (CPU, RAM, open SQLite handle, and suspended Promises intact)**, and **forks it in parallel** into multiple independent running timelines. Each fork releases waiting operations in a different order until an invariant breaks, diagnoses the root cause, applies the atomic fix, replays every failing schedule to prove `3/3` pass, and exports a standalone regression test.

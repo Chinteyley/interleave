@@ -8,5 +8,6 @@ out/
 .DS_Store
 exported-tests/
 media/
+video-studio/
 next-env.d.ts
 tsconfig.tsbuildinfo
