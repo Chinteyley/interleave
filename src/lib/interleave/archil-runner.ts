@@ -428,10 +428,10 @@ export async function runMultiverseExperiment(
     emit({ type: "run_complete", run });
     return run;
   } finally {
-    // Delete child forks first, then paused base sandbox so zero compute leaks
-    const toDelete = [...createdSandboxes].reverse();
+    // Delete child forks first and await completion, then delete paused base sandbox
+    const [baseSb, ...forkSbs] = createdSandboxes;
     await Promise.allSettled(
-      toDelete.map(async (sb) => {
+      forkSbs.map(async (sb) => {
         try {
           await sb.delete();
         } catch {
@@ -439,6 +439,13 @@ export async function runMultiverseExperiment(
         }
       })
     );
+    if (baseSb) {
+      try {
+        await baseSb.delete();
+      } catch {
+        // Best-effort cleanup
+      }
+    }
   }
 }
 
